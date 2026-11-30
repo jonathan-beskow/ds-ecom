@@ -1,12 +1,22 @@
 package com.devsuperior.dscommerce.dto;
 
 import com.devsuperior.dscommerce.entities.Product;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 public class ProductDTO {
 
     private Long id;
+    @Size(min = 1, max = 80)
+    @NotBlank(message = "campo requerido")
     private String name;
+    @Size(min = 1)
+    @NotBlank(message = "campo requerido")
     private String description;
+
+    @Positive(message = "O preco deve ser positivo")
     private Double price;
     private String imgUrl;
 
